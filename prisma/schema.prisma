@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id     String  @id @default(cuid())
+  email  String  @unique
+  name   String
+  role   String // "store_owner" or "brand_manager"
+  stores Store[]
+  brands Brand[]
+}
+
+model Store {
+  id               String         @id @default(cuid())
+  name             String
+  address          String
+  city             String
+  state            String
+  zipCode          String
+  latitude         Float
+  longitude        Float
+  phone            String?
+  smsAlertsEnabled Boolean        @default(true)
+  ownerId          String
+  owner            User           @relation(fields: [ownerId], references: [id])
+  products         StoreProduct[]
+  transactions     Transaction[]
+  subsidies        SubsidyEvent[]
+  createdAt        DateTime       @default(now())
+}
+
+model Brand {
+  id          String     @id @default(cuid())
+  name        String
+  logoUrl     String
+  totalBudget Float
+  managerId   String
+  manager     User       @relation(fields: [managerId], references: [id])
+  campaigns   Campaign[]
+  products    Product[]
+}
+
+model Product {
+  id            String         @id @default(cuid())
+  name          String
+  sku           String         @unique
+  category      String
+  brandId       String
+  brand         Brand          @relation(fields: [brandId], references: [id])
+  basePrice     Float
+  weightLbs     Float          @default(1.5)
+  imageUrl      String
+  storeProducts StoreProduct[]
+}
+
+model StoreProduct {
+  id           String    @id @default(cuid())
+  storeId      String
+  store        Store     @relation(fields: [storeId], references: [id])
+  productId    String
+  product      Product   @relation(fields: [productId], references: [id])
+  currentStock Int
+  expiryDate   DateTime?
+  currentPrice Float
+  isSubsidized Boolean   @default(false)
+  lastUpdated  DateTime  @default(now())
+
+  @@unique([storeId, productId])
+}
+
+model Campaign {
+  id                String         @id @default(cuid())
+  name              String
+  brandId           String
+  brand             Brand          @relation(fields: [brandId], references: [id])
+  productId         String
+  triggerRules      String // JSON string of trigger rule objects
+  discountType      String // "fixed" or "percentage"
+  discountValue     Float
+  maxPerUnit        Float
+  maxPerStorePerDay Int
+  totalBudget       Float
+  spentBudget       Float          @default(0)
+  status            String         @default("active")
+  startDate         DateTime
+  endDate           DateTime
+  storeIds          String // JSON array of store IDs
+  subsidyEvents     SubsidyEvent[]
+  createdAt         DateTime       @default(now())
+}
+
+model SubsidyEvent {
+  id               String   @id @default(cuid())
+  campaignId       String
+  campaign         Campaign @relation(fields: [campaignId], references: [id])
+  storeId          String
+  store            Store    @relation(fields: [storeId], references: [id])
+  productId        String
+  originalPrice    Float
+  discountedPrice  Float
+  subsidyAmount    Float
+  transactionFee   Float
+  triggerReason    String
+  esgWasteSavedLbs Float    @default(0)
+  status           String   @default("pending")
+  createdAt        DateTime @default(now())
+}
+
+model Transaction {
+  id             String   @id @default(cuid())
+  storeId        String
+  store          Store    @relation(fields: [storeId], references: [id])
+  productId      String
+  quantity        Int
+  originalPrice  Float
+  finalPrice     Float
+  subsidyEventId String?
+  createdAt      DateTime @default(now())
+}
