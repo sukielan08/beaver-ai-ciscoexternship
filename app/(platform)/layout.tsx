@@ -3,7 +3,6 @@
 import { NexusTopNav } from "@/components/nexus/NexusTopNav";
 import { NexusSidebar } from "@/components/nexus/NexusSidebar";
 import { CopilotPanel } from "@/components/nexus/CopilotPanel";
-import { PresentationMode } from "@/components/nexus/PresentationMode";
 import { ToastHost } from "@/components/nexus/Toast";
 import { useLiveStoreTick } from "@/components/nexus/useLiveStoreTick";
 import { useNexusStore } from "@/lib/nexus-store";
@@ -23,7 +22,6 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
       <NexusTopNav />
       <NexusSidebar />
       <CopilotPanel />
-      <PresentationMode />
       <ToastHost />
       <main
         className={cn(

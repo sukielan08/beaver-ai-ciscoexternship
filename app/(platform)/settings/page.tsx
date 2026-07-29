@@ -20,7 +20,6 @@ export default function SettingsPage() {
     setRole,
     theme,
     setTheme,
-    setPresentationMode,
     selectedLocationId,
     setSelectedLocation,
     notificationPrefs,
@@ -93,25 +92,10 @@ export default function SettingsPage() {
                 )}
               >
                 <p className="font-medium text-sm">{t} Mode</p>
-                <p className="text-[11px] text-text-tertiary mt-1">{t === "dark" ? "Easy on eyes" : "Default · presentations"}</p>
+                <p className="text-[11px] text-text-tertiary mt-1">{t === "dark" ? "Easy on eyes" : "Default"}</p>
               </button>
             ))}
           </div>
-        </div>
-
-        <div className="compass-card p-6">
-          <h3 className="font-semibold mb-1">Presentation Mode</h3>
-          <p className="text-xs text-text-secondary mb-4">Guided walkthrough for executive presentations</p>
-          <button
-            type="button"
-            onClick={() => { setPresentationMode(true); router.push("/dashboard"); }}
-            className="btn-primary w-full h-11"
-          >
-            Start Presentation Tour
-          </button>
-          <p className="text-[11px] text-text-tertiary mt-3 text-center">
-            Shortcut: <kbd className="px-1.5 py-0.5 rounded bg-surface-hover text-[10px]">Ctrl+Shift+P</kbd>
-          </p>
         </div>
 
         <div className="compass-card p-6">

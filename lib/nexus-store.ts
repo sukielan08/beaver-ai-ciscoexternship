@@ -185,7 +185,6 @@ interface NexusState {
   mobileMenuOpen: boolean;
   theme: ThemeMode;
   copilotOpen: boolean;
-  presentationMode: boolean;
   appliedRecommendations: string[];
   notificationPrefs: NotificationPrefs;
   liveNotifications: LiveNotification[];
@@ -200,7 +199,6 @@ interface NexusState {
   setMobileMenuOpen: (open: boolean) => void;
   setTheme: (theme: ThemeMode) => void;
   setCopilotOpen: (open: boolean) => void;
-  setPresentationMode: (on: boolean) => void;
   applyRecommendation: (id: string) => void;
   setNotificationPref: (key: keyof NotificationPrefs, value: boolean) => void;
   pushLiveNotification: (notification: LiveNotification) => void;
@@ -225,7 +223,6 @@ export const useNexusStore = create<NexusState>()(
       mobileMenuOpen: false,
       theme: "light",
       copilotOpen: false,
-      presentationMode: false,
       appliedRecommendations: [],
       liveNotifications: [],
       auditTrail: [],
@@ -245,7 +242,6 @@ export const useNexusStore = create<NexusState>()(
       setMobileMenuOpen: (open) => set({ mobileMenuOpen: open }),
       setTheme: (theme) => set({ theme }),
       setCopilotOpen: (open) => set({ copilotOpen: open }),
-      setPresentationMode: (on) => set({ presentationMode: on }),
       applyRecommendation: (id) => {
         const rec = AI_RECOMMENDATIONS.find((r) => r.id === id);
         set((s) => {

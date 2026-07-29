@@ -136,9 +136,7 @@ export async function POST(req: Request) {
     saveOTP(email, otp, otpRole);
 
     const fromAddress =
-      process.env.SMTP_FROM?.includes("ShelfSync")
-        ? `Buc-ee's Beaver AI <${process.env.SMTP_USER || "noreply@bucees.com"}>`
-        : process.env.SMTP_FROM || `Buc-ee's Beaver AI <${process.env.SMTP_USER || "noreply@bucees.com"}>`;
+      process.env.SMTP_FROM || `Buc-ee's Beaver AI <${process.env.SMTP_USER || "noreply@bucees.com"}>`;
 
     await transporter.sendMail({
       from: fromAddress,

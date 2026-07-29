@@ -358,7 +358,7 @@ export function buildReportContext(id: ReportId): ReportContext {
         insights: [
           "Reference architecture for Cisco × Buc-ee's intelligent travel centers.",
           "Every apply/reorder action can be validated and audited under Cisco AI Defense framing.",
-          "Export this brief as the one-page leave-behind for executive stakeholders.",
+          "Export this brief as a one-page summary for stakeholders.",
         ],
       };
 

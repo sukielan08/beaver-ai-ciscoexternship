@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
-/** Presenter bypass when SMTP is unavailable — sets a valid compass-session cookie. */
+/** Demo login bypass when SMTP is unavailable — sets a valid compass-session cookie. */
 export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => ({}));
